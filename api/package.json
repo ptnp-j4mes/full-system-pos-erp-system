@@ -1,0 +1,21 @@
+{
+  "name": "showhuay-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run --watch src/index.ts",
+    "start": "bun run src/index.ts",
+    "db:push": "prisma db push",
+    "db:seed": "bun run prisma/seed.ts",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@elysiajs/cors": "^1.1.1",
+    "@elysiajs/jwt": "^1.4.2",
+    "@prisma/client": "^6.8.2",
+    "elysia": "^1.1.26"
+  },
+  "devDependencies": {
+    "prisma": "^6.8.2"
+  }
+}

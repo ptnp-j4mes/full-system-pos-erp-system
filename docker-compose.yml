@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: showhuay
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-showhuay_dev}
+      POSTGRES_DB: showhuay
+    ports:
+      - "5436:5432" # ponytail: 5432-5434 taken by other local projects
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U showhuay"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    profiles: ["prod"]
+    environment:
+      DATABASE_URL: postgresql://showhuay:${DB_PASSWORD:-showhuay_dev}@db:5432/showhuay
+      JWT_SECRET: ${JWT_SECRET:-} # api refuses to start if empty/short — set in .env
+      PORT: 3002
+    ports:
+      - "3002:3002"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./web
+    profiles: ["prod"]
+    environment:
+      NEXT_PUBLIC_API_URL: ${PUBLIC_API_URL:-http://localhost:3002}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:
