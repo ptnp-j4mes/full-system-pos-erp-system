@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+*.db
+*.db-journal
+.env
+.DS_Store
+
+# Android signing — never commit; back up keystore + keystore.properties safely
+web/android/keystore.properties
+web/android/*.keystore
+web/android/local.properties
+web/android/.gradle/
+web/android/app/build/
+web/android/build/
+web/android/capacitor-cordova-android-plugins/build/

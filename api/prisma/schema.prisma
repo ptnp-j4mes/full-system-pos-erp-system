@@ -1,0 +1,128 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// branch tree: parent null = HQ/root; any branch can hang under another (HQ → region → store)
+model Branch {
+  id       Int      @id @default(autoincrement())
+  code     String   @unique
+  name     String
+  parentId Int?
+  parent   Branch?  @relation("BranchTree", fields: [parentId], references: [id])
+  children Branch[] @relation("BranchTree")
+  active   Boolean  @default(true)
+}
+
+model Role {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  permissions String[] // keys from PERMISSIONS in src/permissions.ts
+  users       User[]
+}
+
+model User {
+  id     Int            @id @default(autoincrement())
+  name   String
+  pin    String         @unique // login is PIN-only → must be unique
+  roleId Int
+  role   Role           @relation(fields: [roleId], references: [id])
+  active Boolean        @default(true)
+  shifts CashierShift[]
+}
+
+model Product {
+  id        Int              @id @default(autoincrement())
+  sku       String           @unique
+  name      String
+  nameEn    String?
+  category  String?
+  price     Float // retail price per base unit, VAT-inclusive
+  cost      Float            @default(0) // ponytail: static cost; moving-average when purchasing module lands (phase 2)
+  unit      String           @default("ชิ้น")
+  stockQty  Float            @default(0) // in base units; Float for weighed goods
+  vatable   Boolean          @default(true)
+  active    Boolean          @default(true)
+  barcodes  ProductBarcode[]
+  saleLines SaleLine[]
+  movements InventoryMovement[]
+}
+
+// one product, many barcodes; unitQty>1 = pack/case barcode, deducts unitQty base units
+model ProductBarcode {
+  barcode   String  @id
+  productId Int
+  unitLabel String  @default("ชิ้น")
+  unitQty   Float   @default(1)
+  price     Float? // override; null = product.price * unitQty
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model CashierShift {
+  id           Int       @id @default(autoincrement())
+  userId       Int
+  openedAt     DateTime  @default(now())
+  closedAt     DateTime?
+  openingCash  Float
+  closingCash  Float?
+  expectedCash Float?
+  user         User      @relation(fields: [userId], references: [id])
+  sales        Sale[]
+}
+
+model Sale {
+  id        Int           @id @default(autoincrement())
+  docNo     String        @unique
+  shiftId   Int
+  status    String        @default("completed") // completed | voided
+  subtotal  Float
+  vatAmount Float // extracted from VAT-inclusive total (7/107)
+  total     Float
+  received  Float
+  change    Float
+  createdAt DateTime      @default(now())
+  shift     CashierShift  @relation(fields: [shiftId], references: [id])
+  lines     SaleLine[]
+  payments  SalePayment[]
+}
+
+model SaleLine {
+  id        Int     @id @default(autoincrement())
+  saleId    Int
+  productId Int
+  name      String // snapshot at sale time
+  unitLabel String
+  qty       Float // qty in scanned unit
+  baseQty   Float // qty * barcode.unitQty, deducted from stock
+  unitPrice Float
+  lineTotal Float
+  unitCost  Float // snapshot for gross profit
+  sale      Sale    @relation(fields: [saleId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model SalePayment {
+  id        Int     @id @default(autoincrement())
+  saleId    Int
+  method    String // cash | promptpay | transfer
+  amount    Float
+  reference String? // PromptPay/transfer manual reference
+  sale      Sale    @relation(fields: [saleId], references: [id])
+}
+
+// audit trail: every stock change traceable (acceptance criteria #5)
+model InventoryMovement {
+  id        Int      @id @default(autoincrement())
+  productId Int
+  type      String // sale | receive | adjust
+  qtyChange Float // negative = out
+  refType   String?
+  refId     Int?
+  note      String?
+  createdAt DateTime @default(now())
+  product   Product  @relation(fields: [productId], references: [id])
+}
