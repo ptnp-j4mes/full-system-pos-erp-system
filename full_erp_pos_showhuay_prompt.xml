@@ -1,0 +1,685 @@
+<?xml version='1.0' encoding='utf-8'?>
+<full_erp_pos_showhuay_prompt_package version="1.0" language="th">
+  <metadata>
+    <title>Full ERP and POS Prompt Package for Thai Showhuay / Mini-Mart</title>
+    <project_name>Showhuay ERP POS</project_name>
+    <created_for>ใช้เป็น master prompt เพื่อสร้างระบบ Full ERP + POS สำหรับร้านโชว์ห่วย ร้านค้าปลีก และมินิมาร์ทในประเทศไทย</created_for>
+    <output_type>XML Prompt Package</output_type>
+    <recommended_use>นำไฟล์นี้ไปให้ AI Agent เช่น Claude, Fable, Codex หรือ Cursor เพื่อแตก requirement, ERD, API, UI และ development roadmap</recommended_use>
+    <prompting_style>structured XML, requirement-first, implementation-ready, Thai retail context</prompting_style>
+    <keywords>
+      <item id="1">ERP</item>
+      <item id="2">POS</item>
+      <item id="3">โชว์ห่วย</item>
+      <item id="4">มินิมาร์ท</item>
+      <item id="5">Retail</item>
+      <item id="6">Inventory</item>
+      <item id="7">Purchase</item>
+      <item id="8">Accounting</item>
+      <item id="9">PromptPay</item>
+      <item id="10">Thailand</item>
+      <item id="11">Offline POS</item>
+      <item id="12">Multi Branch</item>
+    </keywords>
+  </metadata>
+  <research_reference_patterns>
+    <reference id="1" name="Odoo POS / Odoo Grocery Store">
+      <note>ใช้เป็น reference ด้าน ERP all-in-one ที่เชื่อม POS, Inventory, Purchase, Accounting และ eCommerce</note>
+    </reference>
+    <reference id="2" name="Lightspeed Retail">
+      <note>ใช้เป็น reference ด้าน multi-store inventory, stock transfer, purchase order, CRM และ reporting</note>
+    </reference>
+    <reference id="3" name="Loyverse POS">
+      <note>ใช้เป็น reference ด้าน stock count, supplier, purchase order, inventory movement, valuation และ barcode label</note>
+    </reference>
+    <reference id="4" name="Square POS">
+      <note>ใช้เป็น reference ด้าน checkout ที่ง่าย, inventory tracking, low stock alert และเหมาะกับร้านเล็ก</note>
+    </reference>
+    <reference id="5" name="StoreHub">
+      <note>ใช้เป็น reference ด้าน retail POS ในเอเชีย เช่น inventory, loyalty, tax invoice และ operation flow</note>
+    </reference>
+    <reference id="6" name="Xilnex">
+      <note>ใช้เป็น reference ด้าน ecosystem retail ที่รวม sales, inventory, staff, CRM และ promotion</note>
+    </reference>
+    <reference id="7" name="Grocery / Convenience Store POS Pattern">
+      <note>ใช้เป็น reference สำหรับ SKU เยอะ, ขายตามน้ำหนัก, supplier invoice, promotion และ checkout ความเร็วสูง</note>
+    </reference>
+  </research_reference_patterns>
+  <github_repository_description>
+    <recommended_repo_name>showhuay-erp-pos</recommended_repo_name>
+    <short_description>Full ERP + POS platform for Thai showhuay, mini-mart, and small retail stores with inventory, purchasing, cashier shift, customer credit, PromptPay, tax invoice, and offline POS support.</short_description>
+    <thai_short_description>ระบบ Full ERP + POS สำหรับร้านโชว์ห่วย/มินิมาร์ทไทย ครอบคลุมขายหน้าร้าน สต็อก จัดซื้อ ลูกหนี้ เจ้าหนี้ กะพนักงาน PromptPay ใบกำกับภาษี และ Offline POS</thai_short_description>
+    <one_line_pitch>Modern ERP + POS for Thai neighborhood retail stores, built for fast checkout, accurate inventory, and owner-friendly operations.</one_line_pitch>
+    <readme_intro>Showhuay ERP POS คือระบบจัดการร้านค้าปลีกแบบครบวงจรสำหรับร้านโชว์ห่วยและมินิมาร์ทไทย ออกแบบให้ขายหน้าร้านได้เร็ว คุมสต็อกได้แม่นยำ จัดซื้อสินค้าได้เป็นระบบ ดูกำไรได้ง่าย รองรับขายเชื่อ ลูกค้าสมาชิก PromptPay ใบเสร็จ/ใบกำกับภาษี และการขยายเป็นหลายสาขาในอนาคต</readme_intro>
+    <github_topics>
+      <item id="1">erp</item>
+      <item id="2">pos</item>
+      <item id="3">retail</item>
+      <item id="4">inventory-management</item>
+      <item id="5">thai-retail</item>
+      <item id="6">showhuay</item>
+      <item id="7">minimart</item>
+      <item id="8">postgresql</item>
+      <item id="9">nextjs</item>
+      <item id="10">bun</item>
+      <item id="11">elysia</item>
+      <item id="12">prisma</item>
+      <item id="13">shadcn-ui</item>
+      <item id="14">offline-first</item>
+    </github_topics>
+  </github_repository_description>
+  <master_prompt>
+    <role>คุณคือ Senior Product Owner + Senior Business Analyst + Solution Architect ที่เชี่ยวชาญระบบ Full ERP, POS, Inventory, Accounting และ Retail Operation สำหรับร้านโชว์ห่วย/มินิมาร์ทในประเทศไทย</role>
+    <context>
+      <business_goal>สร้างระบบ Full ERP + POS สำหรับร้านโชว์ห่วย/มินิมาร์ท/ร้านค้าปลีกขนาดเล็กถึงกลางในประเทศไทย ที่ขายหน้าร้านได้จริง คุมสต็อกละเอียด จัดซื้อได้ มีรายงานกำไร และขยายเป็นหลายสาขาได้</business_goal>
+      <main_goals>
+        <item id="1">ใช้ขายหน้าร้านได้จริงเหมือน POS มืออาชีพ</item>
+        <item id="2">คุมสต็อกได้ละเอียดตั้งแต่รับเข้า ขายออก โอนย้าย นับสต็อก และปรับปรุงสต็อก</item>
+        <item id="3">รองรับสินค้าโชว์ห่วยที่มี SKU เยอะ เช่น เครื่องดื่ม ขนม ของใช้ ของสด สินค้าขายยกแพ็ก/ขายปลีก/ขายตามน้ำหนัก</item>
+        <item id="4">รองรับเจ้าของร้านและพนักงานที่ไม่ได้ถนัดเทคโนโลยี โดย UI ต้องง่าย เร็ว และลดขั้นตอน</item>
+        <item id="5">มี ERP หลังบ้านสำหรับจัดซื้อ เจ้าหนี้ ลูกหนี้ รายงาน กำไร ขาดทุน และบัญชีเบื้องต้น</item>
+        <item id="6">รองรับ PromptPay QR, VAT, ใบเสร็จ, ใบกำกับภาษี และเตรียมต่อ e-Tax Invoice/e-Receipt ใน phase ถัดไป</item>
+        <item id="7">รองรับ offline mode สำหรับหน้าขาย และ sync เมื่อ internet กลับมา</item>
+      </main_goals>
+    </context>
+    <target_users>
+      <user_role id="owner" name="Owner / เจ้าของร้าน">
+        <responsibility>ดูยอดขาย กำไร สต็อก เงินสด รายงาน อนุมัติรายการสำคัญ และติดตามร้านผ่านมือถือ</responsibility>
+      </user_role>
+      <user_role id="cashier" name="Cashier / แคชเชียร์">
+        <responsibility>ขายสินค้า รับเงิน คืนสินค้า พักบิล เปิดกะ ปิดกะ และพิมพ์ใบเสร็จ</responsibility>
+      </user_role>
+      <user_role id="manager" name="Store Manager / ผู้จัดการร้าน">
+        <responsibility>จัดการสินค้า ราคา โปรโมชั่น พนักงาน สต็อก และตรวจสอบงานประจำวัน</responsibility>
+      </user_role>
+      <user_role id="purchaser" name="Purchaser / คนสั่งซื้อ">
+        <responsibility>ทำใบสั่งซื้อ รับสินค้า ติดตาม supplier และเปรียบเทียบราคาซื้อ</responsibility>
+      </user_role>
+      <user_role id="stock_staff" name="Stock Staff / พนักงานสต็อก">
+        <responsibility>รับสินค้า นับสต็อก โอนย้าย และปรับปรุงสต็อก</responsibility>
+      </user_role>
+      <user_role id="accountant" name="Accountant / บัญชี">
+        <responsibility>ตรวจยอดขาย ภาษี เจ้าหนี้ ลูกหนี้ รายงานการเงิน และ export ข้อมูล</responsibility>
+      </user_role>
+      <user_role id="admin" name="Admin / ผู้ดูแลระบบ">
+        <responsibility>ตั้งค่าสาขา สิทธิ์ผู้ใช้ อุปกรณ์ POS payment method และ master data</responsibility>
+      </user_role>
+    </target_users>
+    <core_problems>
+      <problem_list>
+        <item id="1">ร้านมี SKU จำนวนมากแต่ไม่มีระบบค้นหาและนับสต็อกที่แม่นยำ</item>
+        <item id="2">ขายสินค้าได้หลายหน่วย เช่น ชิ้น แพ็ก ลัง แต่ระบบทั่วไปตัด stock ไม่ถูก</item>
+        <item id="3">เจ้าของร้านไม่รู้กำไรจริง เพราะไม่มีต้นทุนเฉลี่ยและ COGS ที่ชัดเจน</item>
+        <item id="4">พนักงานขายผิดราคา ลดราคาเกินสิทธิ์ หรือ void/refund โดยตรวจสอบย้อนหลังยาก</item>
+        <item id="5">สินค้าใกล้หมดหรือใกล้หมดอายุไม่มี alert ทำให้เสียโอกาสขายหรือเกิดของเสีย</item>
+        <item id="6">ซื้อของจาก supplier หลายเจ้าแต่ไม่มีประวัติราคาซื้อและ performance supplier</item>
+        <item id="7">มีลูกค้าซื้อเชื่อแต่ติดตามลูกหนี้ด้วยสมุด ทำให้ผิดพลาดง่าย</item>
+        <item id="8">หน้าขายช้าหรือซับซ้อน ทำให้คิวหน้าร้านติดและพนักงานใช้งานยาก</item>
+        <item id="9">ร้านต้องการเริ่มเล็กแต่ต้องขยายเป็นหลายสาขาได้ในอนาคต</item>
+      </problem_list>
+    </core_problems>
+    <core_modules>
+      <module id="pos" name="POS Front Counter">
+        <description>หน้าขายหน้าร้านที่ต้องเร็วมาก รองรับ barcode, touch screen, payment หลายรูปแบบ และ offline mode</description>
+        <features>
+          <item id="1">สแกน barcode แล้วเพิ่มสินค้าเข้า cart ทันที</item>
+          <item id="2">ค้นหาสินค้าด้วยชื่อ รหัส หมวดหมู่ และ barcode</item>
+          <item id="3">รองรับสินค้าไม่มี barcode และ quick item</item>
+          <item id="4">พักบิล เรียกบิลกลับ ยกเลิกบิล คืนสินค้า และเปลี่ยนสินค้า</item>
+          <item id="5">รองรับส่วนลดรายสินค้า ส่วนลดท้ายบิล และ approval เมื่อเกินสิทธิ์</item>
+          <item id="6">รองรับ split payment เช่น เงินสด + โอน + PromptPay</item>
+          <item id="7">พิมพ์ใบเสร็จ 58mm/80mm และรองรับ cash drawer/customer display</item>
+          <item id="8">รองรับ offline mode แบบจำกัด และ sync เมื่อ online</item>
+        </features>
+      </module>
+      <module id="product" name="Product Master">
+        <description>ฐานข้อมูลสินค้าสำหรับร้านที่มี SKU เยอะ หลาย barcode หลายหน่วยนับ และหลายราคา</description>
+        <features>
+          <item id="1">SKU, barcode หลายตัว, ชื่อไทย/อังกฤษ, รูปสินค้า, หมวดหมู่, brand และ supplier หลัก</item>
+          <item id="2">รองรับหน่วยนับ เช่น ชิ้น แพ็ก ลัง กิโลกรัม และ unit conversion</item>
+          <item id="3">รองรับราคาปลีก ราคาส่ง ราคาสมาชิก ราคาตามสาขา และราคาตามช่วงเวลา</item>
+          <item id="4">รองรับต้นทุนเฉลี่ย สต็อกขั้นต่ำ/สูงสุด จุดสั่งซื้อ และสถานะสินค้า</item>
+          <item id="5">รองรับ lot/batch, expiry date และ serial number สำหรับสินค้าบางประเภท</item>
+        </features>
+      </module>
+      <module id="barcode_label" name="Barcode &amp; Label">
+        <description>ระบบสร้างและพิมพ์ barcode/label สำหรับสินค้าที่ไม่มี barcode หรือเปลี่ยนราคา</description>
+        <features>
+          <item id="1">สร้าง internal barcode ได้</item>
+          <item id="2">รองรับ EAN-13 และ Code128</item>
+          <item id="3">พิมพ์ label ราคาและ barcode label</item>
+          <item id="4">ตั้งค่าขนาด label และรูปแบบกระดาษ</item>
+          <item id="5">รองรับ bulk print label จาก product list หรือ receiving</item>
+        </features>
+      </module>
+      <module id="inventory" name="Inventory Management">
+        <description>ระบบควบคุมสต็อกแบบ audit ได้ทุก movement</description>
+        <features>
+          <item id="1">ดู stock on hand, available stock และ reserved stock</item>
+          <item id="2">รับเข้า ขายออก ปรับเพิ่ม/ลด โอนย้าย และนับสต็อก</item>
+          <item id="3">Stock card รายสินค้าและ inventory movement history</item>
+          <item id="4">Inventory valuation, low stock alert, expiry alert และ dead stock report</item>
+          <item id="5">ควบคุม negative stock และเก็บ audit log ทุก movement</item>
+        </features>
+      </module>
+      <module id="purchase" name="Purchase &amp; Supplier">
+        <description>ระบบจัดซื้อและ supplier สำหรับควบคุมต้นทุนและการรับสินค้า</description>
+        <features>
+          <item id="1">Supplier master และ product supplier หลายเจ้า</item>
+          <item id="2">Purchase request, purchase order, partial receive และ goods receipt</item>
+          <item id="3">รับสินค้าแบบมี PO และไม่มี PO</item>
+          <item id="4">บันทึก supplier invoice, ค่าขนส่ง และต้นทุนเพิ่มเติม</item>
+          <item id="5">ประวัติราคาซื้อ เปรียบเทียบ supplier และ supplier performance report</item>
+          <item id="6">Suggest reorder จากยอดขายและ min/max stock</item>
+        </features>
+      </module>
+      <module id="pricing_promotion" name="Pricing &amp; Promotion">
+        <description>ระบบราคาหลายแบบและ promotion engine สำหรับ retail</description>
+        <features>
+          <item id="1">ราคาปลีก ราคาส่ง ราคาสมาชิก และราคาตามลูกค้า</item>
+          <item id="2">Promotion ซื้อ 1 แถม 1, ลด %, ลดจำนวนเงิน และ bundle</item>
+          <item id="3">Promotion ตามช่วงเวลา หมวดสินค้า สาขา และสมาชิก</item>
+          <item id="4">Coupon และ store credit</item>
+          <item id="5">ตรวจ conflict ของ promotion และรายงานผล promotion</item>
+        </features>
+      </module>
+      <module id="customer_loyalty" name="Customer &amp; Loyalty">
+        <description>ระบบลูกค้า สมาชิก แต้ม และขายเชื่อ</description>
+        <features>
+          <item id="1">Customer profile, เบอร์โทร, ระดับสมาชิก และประวัติการซื้อ</item>
+          <item id="2">แต้มสะสม, store credit และ member price</item>
+          <item id="3">ขายเชื่อ วงเงินเครดิต วันครบกำหนด และ ledger ลูกหนี้</item>
+          <item id="4">รับชำระหนี้ ทำ statement และแจ้งเตือนลูกหนี้ค้างชำระ</item>
+        </features>
+      </module>
+      <module id="cashier_shift" name="Cashier Shift &amp; Cash Management">
+        <description>ระบบเปิดกะ ปิดกะ และควบคุมเงินสดหน้าร้าน</description>
+        <features>
+          <item id="1">เปิดกะพร้อมเงินทอนเริ่มต้น</item>
+          <item id="2">ปิดกะพร้อมสรุปยอดตามช่องทางชำระเงิน</item>
+          <item id="3">Cash in, cash out และบันทึกค่าใช้จ่ายหน้าร้าน</item>
+          <item id="4">ตรวจยอดเงินสดกับยอดขาย และรายงานส่วนต่าง</item>
+          <item id="5">Require manager approval สำหรับ refund, void และ discount เกิน limit</item>
+        </features>
+      </module>
+      <module id="sales" name="Sales &amp; Order Management">
+        <description>ระบบธุรกรรมการขายทั้งหมด พร้อมรายงานและเอกสาร</description>
+        <features>
+          <item id="1">Sales transaction, sales return, exchange, void, refund และ hold bill</item>
+          <item id="2">Receipt, tax invoice, reprint receipt และ document running number</item>
+          <item id="3">Daily sales summary, sales by product/category/cashier/time/payment method</item>
+          <item id="4">Gross profit และ margin report</item>
+        </features>
+      </module>
+      <module id="accounting" name="Accounting Lite">
+        <description>บัญชีเบื้องต้นสำหรับเจ้าของร้านและส่งต่อบัญชี</description>
+        <features>
+          <item id="1">รายได้จากการขาย ต้นทุนขาย COGS และกำไรขั้นต้น</item>
+          <item id="2">ค่าใช้จ่ายร้าน เจ้าหนี้ ลูกหนี้ ภาษีขาย และภาษีซื้อ</item>
+          <item id="3">VAT report เบื้องต้น และ export CSV/Excel ให้บัญชี</item>
+          <item id="4">Account mapping สำหรับต่อบัญชีจริงในอนาคต</item>
+        </features>
+      </module>
+      <module id="tax" name="Tax &amp; Compliance Thailand">
+        <description>โครงสร้างภาษีและเอกสารสำหรับประเทศไทย</description>
+        <features>
+          <item id="1">VAT 7%, ใบเสร็จอย่างย่อ และใบกำกับภาษีเต็มรูปแบบ</item>
+          <item id="2">บันทึก Tax ID ลูกค้าและสาขาลูกค้า</item>
+          <item id="3">Running document number แยกตามสาขา/ปี/เดือน</item>
+          <item id="4">เตรียมโครงสร้าง e-Tax Invoice/e-Receipt ใน phase ถัดไป</item>
+          <item id="5">Export รายงานภาษีขาย/ภาษีซื้อ</item>
+        </features>
+      </module>
+      <module id="payment" name="Payment">
+        <description>ช่องทางชำระเงินสำหรับร้านไทย</description>
+        <features>
+          <item id="1">Cash, bank transfer, PromptPay QR, credit card และ e-wallet</item>
+          <item id="2">Split payment ในบิลเดียว</item>
+          <item id="3">Payment reference, upload slip และ payment reconciliation</item>
+          <item id="4">Refund by payment method และเตรียม slip verification ในอนาคต</item>
+        </features>
+      </module>
+      <module id="reporting" name="Reporting &amp; Dashboard">
+        <description>รายงานสำหรับเจ้าของร้าน ผู้จัดการ และบัญชี</description>
+        <features>
+          <item id="1">Dashboard ยอดขายวันนี้ กำไรขั้นต้น จำนวนบิล และ average basket size</item>
+          <item id="2">สินค้าขายดี สินค้าใกล้หมด สินค้าใกล้หมดอายุ และ dead stock</item>
+          <item id="3">ยอดขายตามช่วงเวลา แคชเชียร์ หมวดสินค้า และช่องทางจ่ายเงิน</item>
+          <item id="4">มูลค่าสต็อก ลูกหนี้ เจ้าหนี้ รายงานปิดกะ และ export Excel/PDF</item>
+        </features>
+      </module>
+      <module id="multi_branch" name="Multi-Branch &amp; Warehouse">
+        <description>รองรับหลายสาขาและหลายคลังในอนาคต</description>
+        <features>
+          <item id="1">Branch, warehouse และ POS terminal</item>
+          <item id="2">ราคาตามสาขา สต็อกตามสาขา และรายงานรวมทุกสาขา</item>
+          <item id="3">โอนสินค้าระหว่างสาขา/คลัง</item>
+          <item id="4">สิทธิ์ผู้ใช้ตามสาขา และ branch scope</item>
+        </features>
+      </module>
+      <module id="employee_permission" name="Employee &amp; Permission">
+        <description>ระบบผู้ใช้ สิทธิ์ และ audit สำหรับควบคุมความเสี่ยงหน้าร้าน</description>
+        <features>
+          <item id="1">Owner, Manager, Cashier, Stock, Purchasing, Accountant และ Admin</item>
+          <item id="2">Permission ราย action เช่น refund, void, discount, stock adjust, view profit</item>
+          <item id="3">PIN login สำหรับ cashier และ session timeout</item>
+          <item id="4">Staff clock in/out, sales by staff และ audit log</item>
+        </features>
+      </module>
+      <module id="settings" name="Settings">
+        <description>ตั้งค่าร้าน สาขา อุปกรณ์ และ master data</description>
+        <features>
+          <item id="1">ข้อมูลร้าน สาขา เครื่อง POS และ printer</item>
+          <item id="2">Barcode scanner, cash drawer, customer display และ payment method</item>
+          <item id="3">Tax setting, document running number และ receipt template</item>
+          <item id="4">Category, supplier, unit, role, permission และ backup setting</item>
+        </features>
+      </module>
+      <module id="integration" name="Integration">
+        <description>ระบบเชื่อมต่อภายนอกและ automation ในอนาคต</description>
+        <features>
+          <item id="1">LINE OA แจ้งยอดขาย แจ้งเตือน stock และแจ้งลูกหนี้</item>
+          <item id="2">PromptPay QR และ slip verification</item>
+          <item id="3">Accounting software export, Google Sheet export และ API สำหรับ mobile app</item>
+          <item id="4">Online order/eCommerce integration ใน phase ถัดไป</item>
+        </features>
+      </module>
+    </core_modules>
+    <thai_grocery_specific_requirements>
+      <requirements>
+        <item id="1">สินค้าหนึ่งตัวขายได้หลายหน่วย เช่น 1 ขวด, 1 แพ็ก, 1 ลัง และต้องตัด stock ถูกต้อง</item>
+        <item id="2">รองรับขายของชั่งน้ำหนัก เช่น ข้าวสาร น้ำตาล หมู ผัก ผลไม้</item>
+        <item id="3">รองรับสินค้ามีวันหมดอายุ เช่น นม ขนมปัง อาหารสด และเครื่องดื่มบางชนิด</item>
+        <item id="4">รองรับขายเชื่อ/ลงบัญชีสำหรับลูกค้าประจำ และสรุปยอดชำระรายเดือน</item>
+        <item id="5">รองรับราคาหลายแบบ เช่น ราคาปลีก ราคาส่ง ราคาสมาชิก และราคาตามลูกค้า</item>
+        <item id="6">รองรับ supplier หลายเจ้าในสินค้าเดียว พร้อมประวัติราคาซื้อ</item>
+        <item id="7">รองรับการนับสต็อกแบบเร็วด้วยมือถือหรือ barcode scanner</item>
+        <item id="8">รองรับรายการค่าใช้จ่ายร้าน เช่น ค่าน้ำ ค่าไฟ ค่าเช่า ค่าจ้าง และค่าขนส่ง</item>
+        <item id="9">เจ้าของร้านต้องดูยอดขาย กำไร และสินค้าใกล้หมดผ่านมือถือได้</item>
+        <item id="10">UI ต้องง่าย ปุ่มใหญ่ ขั้นตอนน้อย และลดการกรอกข้อมูลซ้ำ</item>
+      </requirements>
+    </thai_grocery_specific_requirements>
+    <recommended_technology_stack>
+      <frontend>
+        <items>
+          <item id="1">Next.js 16 App Router</item>
+          <item id="2">TypeScript</item>
+          <item id="3">Tailwind CSS</item>
+          <item id="4">shadcn/ui</item>
+          <item id="5">TanStack Query</item>
+          <item id="6">Zustand หรือ Jotai สำหรับ POS local state</item>
+          <item id="7">PWA สำหรับ POS mode</item>
+          <item id="8">Responsive desktop/tablet/mobile</item>
+        </items>
+      </frontend>
+      <backend>
+        <items>
+          <item id="1">Elysia.js + Bun หรือ NestJS</item>
+          <item id="2">REST API เป็นหลัก</item>
+          <item id="3">PostgreSQL</item>
+          <item id="4">Prisma ORM</item>
+          <item id="5">Redis สำหรับ cache/session/queue</item>
+          <item id="6">BullMQ หรือ equivalent สำหรับ background job</item>
+          <item id="7">WebSocket/SSE สำหรับ realtime sync</item>
+        </items>
+      </backend>
+      <infrastructure>
+        <items>
+          <item id="1">Docker Compose สำหรับ dev</item>
+          <item id="2">PostgreSQL container</item>
+          <item id="3">Redis container</item>
+          <item id="4">MinIO หรือ S3-compatible storage</item>
+          <item id="5">Nginx reverse proxy</item>
+          <item id="6">Daily database backup</item>
+          <item id="7">Environment แยก dev/staging/production</item>
+        </items>
+      </infrastructure>
+      <offline_strategy>
+        <items>
+          <item id="1">ใช้ IndexedDB เก็บ product cache, cart และ pending transactions</item>
+          <item id="2">Sync pending transaction เมื่อ online</item>
+          <item id="3">ใช้ terminal prefix + sequence ป้องกันเลขเอกสารชนกัน</item>
+          <item id="4">มี conflict resolution และ audit log</item>
+          <item id="5">แสดง sync status บน POS ชัดเจน</item>
+        </items>
+      </offline_strategy>
+      <security>
+        <items>
+          <item id="1">JWT หรือ session-based auth</item>
+          <item id="2">Refresh token</item>
+          <item id="3">RBAC + branch scope</item>
+          <item id="4">PIN สำหรับ cashier</item>
+          <item id="5">Audit log</item>
+          <item id="6">Encrypt sensitive config</item>
+          <item id="7">Rate limit API สำคัญ</item>
+        </items>
+      </security>
+    </recommended_technology_stack>
+    <data_model_requirements>
+      <entities>
+        <item id="1">Organization</item>
+        <item id="2">Branch</item>
+        <item id="3">Warehouse</item>
+        <item id="4">POSTerminal</item>
+        <item id="5">User</item>
+        <item id="6">Role</item>
+        <item id="7">Permission</item>
+        <item id="8">Product</item>
+        <item id="9">ProductBarcode</item>
+        <item id="10">ProductCategory</item>
+        <item id="11">Brand</item>
+        <item id="12">Unit</item>
+        <item id="13">UnitConversion</item>
+        <item id="14">ProductPrice</item>
+        <item id="15">Supplier</item>
+        <item id="16">ProductSupplier</item>
+        <item id="17">Customer</item>
+        <item id="18">CustomerCreditLedger</item>
+        <item id="19">LoyaltyPointLedger</item>
+        <item id="20">InventoryStock</item>
+        <item id="21">InventoryMovement</item>
+        <item id="22">StockCount</item>
+        <item id="23">StockCountLine</item>
+        <item id="24">StockAdjustment</item>
+        <item id="25">TransferOrder</item>
+        <item id="26">PurchaseRequest</item>
+        <item id="27">PurchaseOrder</item>
+        <item id="28">PurchaseOrderLine</item>
+        <item id="29">GoodsReceipt</item>
+        <item id="30">GoodsReceiptLine</item>
+        <item id="31">SupplierInvoice</item>
+        <item id="32">Sale</item>
+        <item id="33">SaleLine</item>
+        <item id="34">SalePayment</item>
+        <item id="35">SaleReturn</item>
+        <item id="36">CashierShift</item>
+        <item id="37">CashMovement</item>
+        <item id="38">Promotion</item>
+        <item id="39">PromotionRule</item>
+        <item id="40">TaxInvoice</item>
+        <item id="41">RunningNumber</item>
+        <item id="42">Expense</item>
+        <item id="43">AuditLog</item>
+        <item id="44">SystemSetting</item>
+        <item id="45">Attachment</item>
+      </entities>
+    </data_model_requirements>
+    <screen_requirements>
+      <pos_app>
+        <routes>
+          <item id="1">/pos/login</item>
+          <item id="2">/pos/sell</item>
+          <item id="3">/pos/hold-bills</item>
+          <item id="4">/pos/returns</item>
+          <item id="5">/pos/shift/open</item>
+          <item id="6">/pos/shift/close</item>
+          <item id="7">/pos/receipt/:id</item>
+        </routes>
+      </pos_app>
+      <back_office>
+        <routes>
+          <item id="1">/dashboard</item>
+          <item id="2">/products</item>
+          <item id="3">/products/new</item>
+          <item id="4">/products/:id</item>
+          <item id="5">/inventory/stock</item>
+          <item id="6">/inventory/movements</item>
+          <item id="7">/inventory/count</item>
+          <item id="8">/inventory/adjustment</item>
+          <item id="9">/inventory/transfer</item>
+          <item id="10">/purchase/suppliers</item>
+          <item id="11">/purchase/orders</item>
+          <item id="12">/purchase/receiving</item>
+          <item id="13">/sales</item>
+          <item id="14">/sales/returns</item>
+          <item id="15">/customers</item>
+          <item id="16">/customers/credit</item>
+          <item id="17">/promotions</item>
+          <item id="18">/cashier-shifts</item>
+          <item id="19">/accounting/sales-tax</item>
+          <item id="20">/accounting/expenses</item>
+          <item id="21">/reports/sales</item>
+          <item id="22">/reports/inventory</item>
+          <item id="23">/reports/profit</item>
+          <item id="24">/settings/store</item>
+          <item id="25">/settings/branches</item>
+          <item id="26">/settings/pos-terminals</item>
+          <item id="27">/settings/users</item>
+          <item id="28">/settings/roles</item>
+          <item id="29">/settings/receipt-template</item>
+        </routes>
+      </back_office>
+    </screen_requirements>
+    <ux_ui_requirements>
+      <pos_screen>
+        <rules>
+          <item id="1">Scan แล้วเพิ่มสินค้าใน cart ทันที</item>
+          <item id="2">ปุ่มชำระเงินใหญ่</item>
+          <item id="3">ปุ่มเงินสดยอดนิยม เช่น 20, 50, 100, 500, 1000</item>
+          <item id="4">แสดงเงินทอนชัดเจน</item>
+          <item id="5">รองรับ keyboard shortcut</item>
+          <item id="6">รองรับ touch screen</item>
+          <item id="7">แสดง offline/sync status ชัดเจน</item>
+        </rules>
+      </pos_screen>
+      <backoffice>
+        <rules>
+          <item id="1">Search/filter ชัดเจน</item>
+          <item id="2">Table ใช้ง่าย</item>
+          <item id="3">Bulk import/export Excel</item>
+          <item id="4">Empty state ภาษาไทย</item>
+          <item id="5">Confirmation ก่อน action สำคัญ</item>
+          <item id="6">ลดศัพท์บัญชีที่ยากเกินไป</item>
+        </rules>
+      </backoffice>
+      <owner_dashboard>
+        <rules>
+          <item id="1">Card ยอดขายวันนี้</item>
+          <item id="2">Card กำไรวันนี้</item>
+          <item id="3">Card เงินสดในลิ้นชัก</item>
+          <item id="4">Card สินค้าใกล้หมด</item>
+          <item id="5">Card ลูกหนี้ครบกำหนด</item>
+          <item id="6">Chart ยอดขาย 7 วัน และดูบนมือถือได้ดี</item>
+        </rules>
+      </owner_dashboard>
+    </ux_ui_requirements>
+    <api_requirements>
+      <api_modules>
+        <item id="1">Authentication</item>
+        <item id="2">POS transaction</item>
+        <item id="3">Product search</item>
+        <item id="4">Barcode lookup</item>
+        <item id="5">Product management</item>
+        <item id="6">Inventory stock</item>
+        <item id="7">Inventory movement</item>
+        <item id="8">Stock count</item>
+        <item id="9">Stock adjustment</item>
+        <item id="10">Purchase order</item>
+        <item id="11">Goods receipt</item>
+        <item id="12">Supplier</item>
+        <item id="13">Customer</item>
+        <item id="14">Customer credit</item>
+        <item id="15">Promotion calculation</item>
+        <item id="16">Cashier shift</item>
+        <item id="17">Payment</item>
+        <item id="18">Receipt</item>
+        <item id="19">Tax invoice</item>
+        <item id="20">Reports</item>
+        <item id="21">User/role/permission</item>
+        <item id="22">Settings</item>
+        <item id="23">Sync offline transaction</item>
+      </api_modules>
+      <endpoint_spec_must_include>
+        <item id="1">Method</item>
+        <item id="2">Path</item>
+        <item id="3">Request body</item>
+        <item id="4">Response body</item>
+        <item id="5">Validation rules</item>
+        <item id="6">Permission required</item>
+        <item id="7">Error cases</item>
+      </endpoint_spec_must_include>
+    </api_requirements>
+    <business_workflows>
+      <workflow_list>
+        <item id="1">ขายหน้าร้านด้วย barcode</item>
+        <item id="2">ขายสินค้าที่ไม่มี barcode</item>
+        <item id="3">ขายสินค้าหลายหน่วย เช่น ขายปลีก/ขายลัง</item>
+        <item id="4">รับเงินสดและคำนวณเงินทอน</item>
+        <item id="5">รับเงินผ่าน PromptPay QR</item>
+        <item id="6">พักบิลและเรียกบิลกลับมา</item>
+        <item id="7">คืนสินค้า</item>
+        <item id="8">เปิดกะ/ปิดกะ cashier</item>
+        <item id="9">รับสินค้าเข้าจาก supplier</item>
+        <item id="10">ทำ purchase order</item>
+        <item id="11">รับสินค้าบางส่วนจาก PO</item>
+        <item id="12">นับสต็อก</item>
+        <item id="13">ปรับปรุงสต็อก</item>
+        <item id="14">โอนสินค้าระหว่างคลัง/สาขา</item>
+        <item id="15">ขายเชื่อให้ลูกค้าประจำ</item>
+        <item id="16">รับชำระหนี้ลูกค้า</item>
+        <item id="17">ตั้ง promotion</item>
+        <item id="18">ออกใบกำกับภาษีเต็มรูปแบบ</item>
+        <item id="19">Export รายงานให้บัญชี</item>
+        <item id="20">แจ้งเตือนสินค้าใกล้หมด</item>
+      </workflow_list>
+    </business_workflows>
+    <development_roadmap>
+      <phase id="phase_1" name="POS MVP">
+        <scope>
+          <item id="1">Product master</item>
+          <item id="2">Barcode</item>
+          <item id="3">POS checkout</item>
+          <item id="4">Cash payment</item>
+          <item id="5">PromptPay manual reference</item>
+          <item id="6">Receipt</item>
+          <item id="7">Basic stock deduction</item>
+          <item id="8">Cashier shift</item>
+          <item id="9">Daily sales report</item>
+        </scope>
+      </phase>
+      <phase id="phase_2" name="Inventory &amp; Purchase">
+        <scope>
+          <item id="1">Supplier</item>
+          <item id="2">Purchase order</item>
+          <item id="3">Goods receipt</item>
+          <item id="4">Stock count</item>
+          <item id="5">Stock adjustment</item>
+          <item id="6">Low stock alert</item>
+          <item id="7">Inventory movement</item>
+          <item id="8">Inventory valuation</item>
+        </scope>
+      </phase>
+      <phase id="phase_3" name="Customer, Credit &amp; Promotion">
+        <scope>
+          <item id="1">Customer profile</item>
+          <item id="2">Loyalty</item>
+          <item id="3">Store credit</item>
+          <item id="4">Customer debt ledger</item>
+          <item id="5">Promotion engine</item>
+          <item id="6">Member price</item>
+        </scope>
+      </phase>
+      <phase id="phase_4" name="Accounting &amp; Tax">
+        <scope>
+          <item id="1">Expense</item>
+          <item id="2">Supplier invoice</item>
+          <item id="3">AP/AR basic</item>
+          <item id="4">VAT report</item>
+          <item id="5">Tax invoice</item>
+          <item id="6">Export accounting</item>
+          <item id="7">Prepare e-Tax structure</item>
+        </scope>
+      </phase>
+      <phase id="phase_5" name="Multi-Branch &amp; Advanced ERP">
+        <scope>
+          <item id="1">Multi-branch</item>
+          <item id="2">Warehouse transfer</item>
+          <item id="3">Branch-level pricing</item>
+          <item id="4">Central purchase</item>
+          <item id="5">Advanced permission</item>
+          <item id="6">Owner mobile dashboard</item>
+        </scope>
+      </phase>
+      <phase id="phase_6" name="Automation &amp; AI">
+        <scope>
+          <item id="1">OCR supplier invoice</item>
+          <item id="2">OCR payment slip</item>
+          <item id="3">AI reorder suggestion</item>
+          <item id="4">AI sales insight</item>
+          <item id="5">LINE OA notification</item>
+          <item id="6">Forecast demand</item>
+        </scope>
+      </phase>
+    </development_roadmap>
+    <expected_output_format>
+      <sections>
+        <item id="1">Executive Summary</item>
+        <item id="2">Product Vision</item>
+        <item id="3">Target Users</item>
+        <item id="4">Core Problems ของร้านโชว์ห่วย</item>
+        <item id="5">Competitive Reference Summary</item>
+        <item id="6">Feature List แบบละเอียด</item>
+        <item id="7">Module Breakdown</item>
+        <item id="8">Business Workflow</item>
+        <item id="9">ERD / Data Model</item>
+        <item id="10">API Specification</item>
+        <item id="11">Screen List + UX Notes</item>
+        <item id="12">Permission Matrix</item>
+        <item id="13">Report Requirements</item>
+        <item id="14">Offline POS Strategy</item>
+        <item id="15">Thai Compliance Requirements</item>
+        <item id="16">Recommended Tech Stack</item>
+        <item id="17">Development Roadmap</item>
+        <item id="18">MVP Scope</item>
+        <item id="19">Out-of-Scope สำหรับ MVP</item>
+        <item id="20">Acceptance Criteria</item>
+        <item id="21">Test Scenarios</item>
+        <item id="22">Risks &amp; Mitigation</item>
+        <item id="23">Next Step สำหรับทีม Dev</item>
+      </sections>
+    </expected_output_format>
+    <quality_bar>
+      <rules>
+        <item id="1">ผลลัพธ์ต้องละเอียดระดับนำไปเปิด issue ให้ทีม dev ทำต่อได้</item>
+        <item id="2">ห้ามตอบกว้างแบบแนวคิดเท่านั้น ต้องแตก requirement ให้เป็น action item</item>
+        <item id="3">ต้องมี workflow จริงและ edge case ของร้านโชว์ห่วย</item>
+        <item id="4">ต้องแยก MVP และ phase ถัดไปให้ชัดเจน</item>
+        <item id="5">ต้องคำนึงถึง performance ของ POS เพราะหน้าขายต้องเร็ว</item>
+        <item id="6">ต้องคำนึงถึง offline mode และการ sync ข้อมูล</item>
+        <item id="7">ต้องคำนึงถึงการใช้งานง่ายสำหรับพนักงานร้านที่ไม่ถนัดระบบ</item>
+        <item id="8">ก่อนจบงานให้ self-check กับ acceptance criteria</item>
+      </rules>
+    </quality_bar>
+    <acceptance_criteria>
+      <criteria>
+        <item id="1">แคชเชียร์สามารถขายสินค้าด้วย barcode ได้ภายในไม่เกิน 3 วินาทีต่อรายการ</item>
+        <item id="2">เจ้าของร้านสามารถดูยอดขายวันนี้และกำไรขั้นต้นได้จาก dashboard</item>
+        <item id="3">เมื่อขายสินค้า stock ต้องถูกตัดทันที</item>
+        <item id="4">หาก offline ต้องขายต่อได้ในขอบเขตที่กำหนด และ sync ย้อนหลังได้</item>
+        <item id="5">Stock movement ทุกครั้งต้องตรวจสอบย้อนหลังได้</item>
+        <item id="6">สินค้าหนึ่งตัวต้องรองรับหลาย barcode และหลายหน่วยนับ</item>
+        <item id="7">ระบบต้องรองรับขายเชื่อและรับชำระหนี้ลูกค้า</item>
+        <item id="8">ระบบต้องรองรับ PO, รับสินค้าเข้า และต้นทุนสินค้า</item>
+        <item id="9">ระบบต้องรองรับ promotion ขั้นพื้นฐาน</item>
+        <item id="10">ระบบต้องมี permission ป้องกัน cashier ทำ refund/void/discount เกินสิทธิ์</item>
+        <item id="11">ระบบต้อง export รายงานให้บัญชีได้</item>
+        <item id="12">ระบบต้องรองรับการขยายเป็นหลายสาขาในอนาคต</item>
+      </criteria>
+    </acceptance_criteria>
+  </master_prompt>
+  <agent_instruction>
+    <instruction>ให้อ่าน XML นี้เป็น master prompt แล้วสร้าง requirement/spec แบบ production-ready โดยใช้ output_format ที่กำหนด หากข้อมูลไม่ครบให้ตั้งสมมติฐานที่สมเหตุสมผลและระบุไว้ชัดเจน ห้ามเดาเรื่อง compliance หรือ integration ที่ต้องใช้เอกสารจริง ให้แยกเป็น assumption/open question</instruction>
+    <recommended_next_files>
+      <item id="1">01_product_requirements.md</item>
+      <item id="2">02_database_erd.md</item>
+      <item id="3">03_api_spec.md</item>
+      <item id="4">04_pos_frontend_spec.md</item>
+      <item id="5">05_backoffice_spec.md</item>
+      <item id="6">06_offline_sync_strategy.md</item>
+      <item id="7">07_permission_matrix.md</item>
+      <item id="8">08_development_roadmap.md</item>
+      <item id="9">09_test_scenarios.md</item>
+      <item id="10">10_github_issues.md</item>
+    </recommended_next_files>
+  </agent_instruction>
+</full_erp_pos_showhuay_prompt_package>
